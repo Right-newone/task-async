@@ -14,7 +14,6 @@ export function mock(ms: number): Promise<number> {
 Перепишите функцию getData так, чтобы она выполнялась быстрее.
  */
 export function getData(): Promise<number[]> {
-    // Запускаем все три функции mock одновременно
     return Promise.all([mock(100), mock(200), mock(300)]);
 }
 
@@ -24,10 +23,8 @@ export function getData(): Promise<number[]> {
  */
 export async function catchException(): Promise<string | undefined> {
     try {
-        // Добавляем await, чтобы try/catch смог перехватить ошибку промиса
         await Promise.reject(new Error('my error'));
     } catch (err: any) {
-        // В TS ошибку нужно типизировать
         return err.message;
     }
 }
